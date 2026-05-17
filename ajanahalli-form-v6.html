@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BEECHBS Site Visit – Ajanahalli/Ganapathi Halli</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a1f44;
+    --dark-red: #8b1a1a;
+    --gold: #c9a84c;
+    --light: #f5f0e8;
+    --border: #d0c4a8;
+    --success: #2d6a4f;
+    --warn: #b45309;
+    --full: #7f1d1d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--light);
+    background-image: radial-gradient(circle at 20% 20%, rgba(10,31,68,0.07) 0%, transparent 60%),
+                      radial-gradient(circle at 80% 80%, rgba(139,26,26,0.06) 0%, transparent 60%);
+    min-height: 100vh;
+    color: #1a1a1a;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2d5e 50%, var(--dark-red) 100%);
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.02) 20px, rgba(255,255,255,0.02) 40px);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  header p.subtitle { color: rgba(255,255,255,0.75); font-size: 13px; }
+  .date-pill {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 5px 18px;
+    border-radius: 20px;
+  }
+  .notice {
+    background: #fff8e8;
+    border-left: 4px solid var(--gold);
+    margin: 20px auto;
+    max-width: 640px;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #5a4a1a;
+  }
+  .notice strong { color: var(--dark-red); }
+  .form-wrap { max-width: 640px; margin: 0 auto 40px; padding: 0 16px; }
+  .form-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(10,31,68,0.10);
+    border: 1px solid var(--border);
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .field { margin-bottom: 22px; }
+  label.field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 7px;
+  }
+  label.field-label span.req { color: var(--dark-red); margin-left: 2px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #fafaf8;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--navy); background: #fff; }
+  .trip-section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .trip-options { display: flex; flex-direction: column; gap: 10px; }
+  .trip-option {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fafaf8;
+    position: relative;
+    overflow: hidden;
+    display: block;
+  }
+  .trip-option:hover:not(.full-trip) { border-color: var(--navy); background: #f0f4ff; }
+  .trip-option.selected { border-color: var(--navy); background: #eef2ff; }
+  .trip-option.full-trip { opacity: 0.65; cursor: not-allowed; background: #fdf0f0; border-color: #e5b8b8; }
+  .trip-header { display: flex; align-items: center; justify-content: space-between; }
+  .trip-name { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); }
+  .trip-time { font-size: 13px; color: #555; margin-top: 2px; }
+  .slot-info { margin-top: 10px; }
+  .slot-bar-bg { height: 8px; background: #e5e5e5; border-radius: 10px; overflow: hidden; margin-bottom: 5px; }
+  .slot-bar-fill { height: 100%; border-radius: 10px; transition: width 0.5s ease; }
+  .fill-green { background: linear-gradient(90deg, #52b788, #2d6a4f); }
+  .fill-amber { background: linear-gradient(90deg, #f9c74f, #f3722c); }
+  .fill-red   { background: linear-gradient(90deg, #e63946, #9d0208); }
+  .slot-text { display: flex; justify-content: space-between; font-size: 11.5px; color: #555; }
+  .slot-status { font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+  .status-open    { background: #d8f3dc; color: var(--success); }
+  .status-limited { background: #fef3c7; color: var(--warn); }
+  .status-full    { background: #fee2e2; color: var(--full); }
+  .submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--navy), #0f3470);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(10,31,68,0.3);
+  }
+  .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(10,31,68,0.4); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .success-card { background: #f0fdf4; border: 2px solid #86efac; border-radius: 16px; padding: 32px 24px; text-align: center; display: none; }
+  .success-card.visible { display: block; }
+  .success-icon { font-size: 48px; margin-bottom: 12px; }
+  .success-card h2 { font-family: 'Rajdhani', sans-serif; font-size: 22px; color: var(--success); margin-bottom: 8px; }
+  .success-card p { font-size: 14px; color: #374151; }
+  .confirmation-box { background: white; border: 1px solid #d1fae5; border-radius: 10px; padding: 14px 18px; margin-top: 16px; text-align: left; font-size: 13px; line-height: 1.9; }
+  .confirmation-box strong { color: var(--navy); }
+  .error-msg { color: var(--dark-red); font-size: 12px; margin-top: 5px; display: none; }
+  .error-msg.visible { display: block; }
+  .refresh-note { text-align: right; font-size: 11px; color: #999; margin-bottom: 8px; }
+  footer { text-align: center; font-size: 11px; color: #888; padding: 12px; margin-top: 10px; }
+
+  @media (max-width: 480px) {
+    .form-card { padding: 20px 16px; }
+    header h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">BEECHBS</div>
+  <h1>Site Visit Registration</h1>
+  <p class="subtitle">Ajanahalli / Ganapathi Halli Housing Site</p>
+  <div class="date-pill">📅 Sunday, 24th May 2026</div>
+</header>
+
+<div class="form-wrap">
+
+  <div class="notice">
+    <strong>⚠ Important:</strong> Only <strong>one member per allotment</strong> is allowed.
+    Each slot is capped at <strong>160 members</strong>. Please check live availability before selecting your slot.
+  </div>
+
+  <div class="form-card" id="mainForm">
+
+    <!-- STEP 1: ID VERIFICATION -->
+    <div id="stepVerify">
+      <div class="field">
+        <label class="field-label" for="staffno">Staff No. / Membership No. <span class="req">*</span></label>
+        <input type="text" id="staffno" placeholder="e.g. BEL-123456 or M-789123" autocomplete="off"
+          onkeydown="if(event.key==='Enter') verifyId()"/>
+        <div class="error-msg" id="staffErr">Please enter your Staff / Membership number.</div>
+      </div>
+      <button class="submit-btn" id="verifyBtn" onclick="verifyId()" style="margin-top:4px">
+        🔍 Verify ID
+      </button>
+    </div>
+
+    <!-- STEP 2: NAME CONFIRM + REST OF FORM (greyed out until verified) -->
+    <div id="stepForm" style="margin-top:24px; opacity:0.35; pointer-events:none; transition: opacity 0.4s;">
+
+      <hr style="border:none; border-top:1px dashed #d0c4a8; margin-bottom:20px;"/>
+
+      <!-- Verified badge -->
+      <div id="verifiedBadge" style="
+        background:#d8f3dc; border:1px solid #86efac; border-radius:10px;
+        padding:12px 16px; margin-bottom:20px; display:none; align-items:center; gap:10px;
+      ">
+        <span style="font-size:20px">✅</span>
+        <div>
+          <div style="font-size:11px;color:#2d6a4f;font-weight:700;letter-spacing:1px;text-transform:uppercase">ID Verified</div>
+          <div id="verifiedInfo" style="font-size:14px;color:#1a3a2a;font-weight:600"></div>
+        </div>
+        <button onclick="resetVerify()" style="
+          margin-left:auto; padding:4px 10px; background:white; border:1px solid #86efac;
+          border-radius:6px; font-size:12px; cursor:pointer; color:#2d6a4f;
+        ">Change</button>
+      </div>
+
+      <!-- Name (read-only, fetched from master) -->
+      <div class="field">
+        <label class="field-label">Name of Allottee</label>
+        <input type="text" id="name" readonly style="background:#f0f4ff;color:#0a1f44;font-weight:600;cursor:not-allowed"/>
+      </div>
+
+      <!-- Mobile -->
+      <div class="field">
+        <label class="field-label" for="mobile">Mobile Number <span class="req">*</span></label>
+        <input type="text" id="mobile" placeholder="10-digit mobile number" autocomplete="off" maxlength="10" inputmode="numeric"/>
+        <div class="error-msg" id="mobileErr">Please enter a valid 10-digit mobile number.</div>
+      </div>
+
+      <!-- Slot selection -->
+      <div class="field">
+        <div class="trip-section-title">🚌 Select Your Slot</div>
+        <div class="refresh-note" id="refreshNote">Loading live counts…</div>
+        <div class="trip-options" id="tripOptions">
+
+          <div class="trip-option" id="card-trip1" onclick="selectTrip('trip1', this)">
+            <div class="trip-header">
+              <div>
+                <div class="trip-name">Slot 1 — Morning</div>
+                <div class="trip-time">🕗 8:00 AM Departure</div>
+              </div>
+              <span class="slot-status status-open" id="badge-trip1">—</span>
+            </div>
+            <div class="slot-info">
+              <div class="slot-bar-bg"><div class="slot-bar-fill" id="bar-trip1" style="width:0%"></div></div>
+              <div class="slot-text"><span id="filled-trip1">Loading…</span><span id="avail-trip1"></span></div>
+            </div>
+          </div>
+
+          <div class="trip-option" id="card-trip2" onclick="selectTrip('trip2', this)">
+            <div class="trip-header">
+              <div>
+                <div class="trip-name">Slot 2 — Mid Morning</div>
+                <div class="trip-time">🕙 11:00 AM Departure</div>
+              </div>
+              <span class="slot-status status-open" id="badge-trip2">—</span>
+            </div>
+            <div class="slot-info">
+              <div class="slot-bar-bg"><div class="slot-bar-fill" id="bar-trip2" style="width:0%"></div></div>
+              <div class="slot-text"><span id="filled-trip2">Loading…</span><span id="avail-trip2"></span></div>
+            </div>
+          </div>
+
+          <div class="trip-option" id="card-trip3" onclick="selectTrip('trip3', this)">
+            <div class="trip-header">
+              <div>
+                <div class="trip-name">Slot 3 — Afternoon</div>
+                <div class="trip-time">🕑 2:00 PM Departure</div>
+              </div>
+              <span class="slot-status status-open" id="badge-trip3">—</span>
+            </div>
+            <div class="slot-info">
+              <div class="slot-bar-bg"><div class="slot-bar-fill" id="bar-trip3" style="width:0%"></div></div>
+              <div class="slot-text"><span id="filled-trip3">Loading…</span><span id="avail-trip3"></span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="error-msg" id="tripErr">Please select a slot.</div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">Register for Site Visit</button>
+    </div>
+
+  </div>
+
+  <div class="success-card" id="successCard">
+    <div class="success-icon">✅</div>
+    <h2>Registration Confirmed!</h2>
+    <p>Your slot is booked. Please be at the assembly point <strong>15 minutes before departure</strong>.</p>
+    <div class="confirmation-box" id="confirmBox"></div>
+    <p style="margin-top:16px; font-size:12px; color:#6b7280;">Contact BEECHBS admin for any queries.</p>
+  </div>
+
+</div>
+
+<footer>BEECHBS Site Visit Registration</footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwaDI7h0QbW7Prni5Dn5LahK9BTHKkKlUdBkHxbXMLm2ZAnqhhA2AjMAQJ3111pxqvJ/exec";
+                 //"https://script.google.com/macros/s/AKfycbwaDI7h0QbW7Prni5Dn5LahK9BTHKkKlUdBkHxbXMLm2ZAnqhhA2AjMAQJ3111pxqvJ/exec";
+                 //"https://script.google.com/macros/s/AKfycbxFMxyuCzgl1Nnrxj8L5HCIESHj0aUDf61HWleTQDYiio5Z9NMjFommgOi5a7XlqIBs/exec";
+
+const MAX = 160;
+const TRIPS = ['trip1','trip2','trip3'];
+const TRIP_LABELS = { trip1:'Slot 1 – 8:00 AM', trip2:'Slot 2 – 11:00 AM', trip3:'Slot 3 – 2:00 PM' };
+let selectedTrip  = null;
+let verifiedId    = null;   // the ID that was verified
+let verifiedName  = null;   // name fetched from master list
+
+// ── Strip prefix — match 123456 against BEL-123456 or M-123456 ──
+function normaliseId(raw) {
+  // Remove any non-alphanumeric prefix like "BEL-", "M-", spaces
+  return raw.trim().toUpperCase().replace(/^[A-Z]+-/i, '').trim();
+}
+
+// ── STEP 1: Verify ID against MasterList ────────────────────
+async function verifyId() {
+  const staffno = document.getElementById('staffno').value.trim();
+  if (!staffno) { showErr('staffErr', true); return; }
+  showErr('staffErr', false);
+  document.getElementById('staffno').style.borderColor = '';
+
+  const btn = document.getElementById('verifyBtn');
+  btn.disabled = true;
+  btn.textContent = "Verifying…";
+
+  try {
+    const res  = await fetch(`${SCRIPT_URL}?action=verify&id=${encodeURIComponent(staffno)}&t=${Date.now()}`);
+    const data = await res.json();
+
+    if (data.ok && data.found) {
+      // ✅ Found — enable the form below
+      verifiedId   = staffno;
+      verifiedName = data.name;
+      document.getElementById('name').value = data.name;
+      document.getElementById('verifiedInfo').textContent =
+        `${data.name}  •  ${data.staffNo || ''}${data.membershipId ? '  /  ' + data.membershipId : ''}`;
+
+      // Show verified badge, enable form
+      document.getElementById('verifiedBadge').style.display = 'flex';
+      const sf = document.getElementById('stepForm');
+      sf.style.opacity       = '1';
+      sf.style.pointerEvents = 'auto';
+
+      // Disable the verify input/button
+      document.getElementById('staffno').disabled = true;
+      btn.textContent = "✅ Verified";
+
+      fetchCounts();
+    } else {
+      // ❌ Not found
+      document.getElementById('staffno').style.borderColor = '#e63946';
+      document.getElementById('staffErr').textContent =
+        '❌ ID not found in member list. Please contact BEECHBS admin to verify your membership.';
+      document.getElementById('staffErr').classList.add('visible');
+      btn.disabled = false;
+      btn.textContent = "🔍 Verify ID";
+    }
+  } catch (err) {
+    document.getElementById('staffErr').textContent = '⚠ Could not connect. Please check your internet and try again.';
+    document.getElementById('staffErr').classList.add('visible');
+    btn.disabled = false;
+    btn.textContent = "🔍 Verify ID";
+  }
+}
+
+// ── Reset back to ID entry ───────────────────────────────────
+function resetVerify() {
+  verifiedId = null; verifiedName = null; selectedTrip = null;
+  document.getElementById('staffno').value    = '';
+  document.getElementById('staffno').disabled = false;
+  document.getElementById('staffno').style.borderColor = '';
+  document.getElementById('name').value   = '';
+  document.getElementById('mobile').value = '';
+  document.getElementById('verifiedBadge').style.display = 'none';
+
+  // Grey out form again
+  const sf = document.getElementById('stepForm');
+  sf.style.opacity       = '0.35';
+  sf.style.pointerEvents = 'none';
+
+  document.getElementById('verifyBtn').disabled    = false;
+  document.getElementById('verifyBtn').textContent = '🔍 Verify ID';
+  document.querySelectorAll('.trip-option').forEach(c => c.classList.remove('selected'));
+  showErr('staffErr', false);
+}
+
+// ── Fetch live counts ────────────────────────────────────────
+async function fetchCounts() {
+  try {
+    const res  = await fetch(SCRIPT_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data.ok) {
+      applyCountsToUI(data.counts);
+      document.getElementById('refreshNote').textContent =
+        "Live counts — last updated " + new Date().toLocaleTimeString('en-IN');
+    }
+  } catch {
+    document.getElementById('refreshNote').textContent = "⚠ Could not load live counts.";
+  }
+}
+
+function applyCountsToUI(counts) {
+  for (const trip of TRIPS) {
+    const d    = counts[trip];
+    const pct  = Math.min((d.count / MAX) * 100, 100);
+    const full = d.count >= MAX;
+    const lim  = pct >= 75 && !full;
+    const bar  = document.getElementById('bar-' + trip);
+    bar.style.width = pct + '%';
+    bar.className   = 'slot-bar-fill ' + (full ? 'fill-red' : lim ? 'fill-amber' : 'fill-green');
+    document.getElementById('filled-' + trip).textContent = d.count + ' / ' + MAX + ' filled';
+    document.getElementById('avail-' + trip).textContent  = full ? '🔴 FULL' : d.available + ' seats left';
+    const badge = document.getElementById('badge-' + trip);
+    if (full)     { badge.textContent='FULL';    badge.className='slot-status status-full'; }
+    else if (lim) { badge.textContent='Limited'; badge.className='slot-status status-limited'; }
+    else          { badge.textContent='Open';    badge.className='slot-status status-open'; }
+    const card = document.getElementById('card-' + trip);
+    if (full) { card.classList.add('full-trip'); card.onclick = null; }
+  }
+}
+
+function selectTrip(trip, el) {
+  if (el.classList.contains('full-trip')) return;
+  document.querySelectorAll('.trip-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTrip = trip;
+  document.getElementById('tripErr').classList.remove('visible');
+}
+
+function showErr(id, show) {
+  document.getElementById(id).classList.toggle('visible', show);
+}
+
+// ── STEP 2: Submit registration ──────────────────────────────
+async function submitForm() {
+  const mobile = document.getElementById('mobile').value.trim();
+  let valid = true;
+
+  if (!/^\d{10}$/.test(mobile)) { showErr('mobileErr', true);  valid = false; } else { showErr('mobileErr', false); }
+  if (!selectedTrip)             { showErr('tripErr',   true);  valid = false; }
+  if (!valid) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = "Checking…";
+
+  try {
+    // ── Step 1: GET duplicate check first ───────────────────────
+    const dupRes  = await fetch(`${SCRIPT_URL}?action=checkDuplicate&id=${encodeURIComponent(verifiedId)}&t=${Date.now()}`);
+    const dupData = await dupRes.json();
+
+    if (dupData.duplicate) {
+      alert("⚠ This Staff No. / Membership ID has already been registered.\n\nOnly one registration is allowed per allotment.\nContact BEECHBS admin if you think this is an error.");
+      btn.disabled = false;
+      btn.textContent = "Register for Site Visit";
+      return;
+    }
+    if (!dupData.open) {
+      alert("⚠ Registrations are now closed.");
+      btn.disabled = true;
+      btn.textContent = "Registration Closed";
+      return;
+    }
+
+    // ── Step 2: POST registration ────────────────────────────────
+    btn.textContent = "Registering…";
+    const res  = await fetch(SCRIPT_URL, {
+      method:  'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body:    JSON.stringify({ name: verifiedName, staffno: verifiedId, mobile, trip: selectedTrip })
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('successCard').classList.add('visible');
+      document.getElementById('confirmBox').innerHTML =
+        `<strong>Name:</strong> ${verifiedName}<br>
+         <strong>Staff / Member No.:</strong> ${verifiedId}<br>
+         <strong>Mobile:</strong> ${mobile}<br>
+         <strong>Slot:</strong> ${TRIP_LABELS[selectedTrip]}<br>
+         <strong>Date:</strong> Sunday, 24 May 2026<br>
+         <strong>Site:</strong> Ajanahalli / Ganapathi Halli`;
+    } else if (data.error === "FULL") {
+      alert("Sorry! This slot just got filled. Please choose another slot.");
+      btn.disabled = false;
+      btn.textContent = "Register for Site Visit";
+      await fetchCounts();
+    } else if (data.error === "DUPLICATE") {
+      alert("⚠ This Staff No. / Membership ID has already been registered.\n\nOnly one registration is allowed per allotment.\nContact BEECHBS admin if you think this is an error.");
+      btn.disabled = false;
+      btn.textContent = "Register for Site Visit";
+    } else if (data.error === "CLOSED") {
+      alert("⚠ Registrations are now closed.");
+      btn.disabled = true;
+      btn.textContent = "Registration Closed";
+    } else {
+      alert("Registration failed: " + (data.error || "Please try again."));
+      btn.disabled = false;
+      btn.textContent = "Register for Site Visit";
+    }
+  } catch {
+    alert("Network error. Please check your connection and try again.");
+    btn.disabled = false;
+    btn.textContent = "Register for Site Visit";
+  }
+}
+
+// ── Init: only fetch counts after ID is verified ─────────────
+// (fetchCounts called inside verifyId on success)
+setInterval(() => { if (verifiedId) fetchCounts(); }, 30000);
+</script>
+</body>
+</html>
+
